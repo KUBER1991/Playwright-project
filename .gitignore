@@ -1,0 +1,10 @@
+node_modules/
+dist/
+test-results/
+reports/
+playwright-report/
+.auth/
+*.auth.json
+.env
+.env.*
+!.env.example
