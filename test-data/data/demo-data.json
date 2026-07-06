@@ -1,0 +1,13 @@
+{
+  "TC_JSON_001": {
+    "postId": 1,
+    "expectedUserId": 1,
+    "newTitle": "hello from json data",
+    "newBody": "parameterized body",
+    "authorId": 7
+  },
+  "TC_JSON_002": {
+    "postId": 2,
+    "expectedUserId": 1
+  }
+}

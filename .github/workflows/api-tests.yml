@@ -1,0 +1,64 @@
+name: API Tests
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Cucumber tag expression (e.g. @smoke, @hybrid, @rest)'
+        required: false
+        default: ''
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Map GitHub secrets to the env vars used in test-data/systems.json
+      # Fall back to the public demo API so @smoke runs without secrets
+      EIP_BASE_URL: ${{ secrets.EIP_BASE_URL || 'https://jsonplaceholder.typicode.com' }}
+      EIP_TOKEN: ${{ secrets.EIP_TOKEN }}
+      DBAAS_BASE_URL: ${{ secrets.DBAAS_BASE_URL || 'https://jsonplaceholder.typicode.com' }}
+      DBAAS_TOKEN: ${{ secrets.DBAAS_TOKEN }}
+      IFLY_BASE_URL: ${{ secrets.IFLY_BASE_URL }}
+      IFLY_USERNAME: ${{ secrets.IFLY_USERNAME }}
+      IFLY_PASSWORD: ${{ secrets.IFLY_PASSWORD }}
+      BACKEND_A_BASE_URL: ${{ secrets.BACKEND_A_BASE_URL }}
+      BACKEND_A_TOKEN: ${{ secrets.BACKEND_A_TOKEN }}
+      DEMO_BASE_URL: https://jsonplaceholder.typicode.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Run cucumber tests
+        run: |
+          if [ -n "${{ github.event.inputs.tags }}" ]; then
+            npx cucumber-js --tags "${{ github.event.inputs.tags }}"
+          else
+            npx cucumber-js --tags "not @example or @smoke"
+          fi
+
+      - name: Publish pass/fail summary
+        if: always()
+        run: node scripts/report-summary.js || true
+
+      - name: Upload HTML & JSON reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-reports
+          path: reports/
+          retention-days: 14

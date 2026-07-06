@@ -1,0 +1,31 @@
+{
+  "EIP": {
+    "type": "rest",
+    "baseUrlEnv": "EIP_BASE_URL",
+    "defaultHeaders": { "Accept": "application/json" },
+    "auth": { "type": "bearer", "tokenEnv": "EIP_TOKEN" }
+  },
+  "DBAAS": {
+    "type": "rest",
+    "baseUrlEnv": "DBAAS_BASE_URL",
+    "defaultHeaders": { "Accept": "application/json" },
+    "auth": { "type": "bearer", "tokenEnv": "DBAAS_TOKEN" }
+  },
+  "IFLY": {
+    "type": "soap",
+    "baseUrlEnv": "IFLY_BASE_URL",
+    "auth": { "type": "basic", "usernameEnv": "IFLY_USERNAME", "passwordEnv": "IFLY_PASSWORD" }
+  },
+  "BACKEND_A": {
+    "type": "graphql",
+    "baseUrlEnv": "BACKEND_A_BASE_URL",
+    "graphqlPath": "/graphql",
+    "auth": { "type": "bearer", "tokenEnv": "BACKEND_A_TOKEN" }
+  },
+  "DEMO": {
+    "type": "rest",
+    "baseUrlEnv": "DEMO_BASE_URL",
+    "defaultHeaders": { "Accept": "application/json" },
+    "auth": { "type": "none" }
+  }
+}
