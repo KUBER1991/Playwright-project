@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       tags:
-        description: 'Cucumber tag expression (e.g. @smoke, @hybrid, @rest)'
+        description: 'Cucumber tag expression (e.g. @smoke, @hybrid, @rest, @ui)'
         required: false
         default: ''
 
@@ -29,6 +29,11 @@ jobs:
       BACKEND_A_BASE_URL: ${{ secrets.BACKEND_A_BASE_URL }}
       BACKEND_A_TOKEN: ${{ secrets.BACKEND_A_TOKEN }}
       DEMO_BASE_URL: https://jsonplaceholder.typicode.com
+      # Web UI settings (WEBAPP_BASE_URL secret points at the real app;
+      # falls back to the bundled demo web app started below for @ui demos)
+      WEBAPP_BASE_URL: ${{ secrets.WEBAPP_BASE_URL || 'http://localhost:4545' }}
+      BROWSER: chromium
+      HEADLESS: 'true'
     steps:
       - uses: actions/checkout@v4
 
@@ -40,8 +45,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
       - name: Type check
         run: npm run typecheck
+
+      - name: Start bundled demo web app (serves @ui examples)
+        run: node scripts/demo-mock-server.js &
 
       - name: Run cucumber tests
         run: |
@@ -55,7 +66,7 @@ jobs:
         if: always()
         run: node scripts/report-summary.js || true
 
-      - name: Upload HTML & JSON reports
+      - name: Upload HTML & JSON reports (+ failure screenshots)
         if: always()
         uses: actions/upload-artifact@v4
         with:

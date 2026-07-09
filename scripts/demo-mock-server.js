@@ -1,4 +1,40 @@
 const http = require('http');
+
+const APP_HTML = `<!DOCTYPE html>
+<html>
+<head><title>Demo Web App</title></head>
+<body>
+  <div id="loginView">
+    <h1>Sign in</h1>
+    <input id="username" placeholder="Username" />
+    <input id="password" type="password" placeholder="Password" />
+    <button id="signInBtn">Sign in</button>
+    <p id="errorMsg" style="display:none;color:red">Invalid credentials</p>
+  </div>
+  <div id="homeView" style="display:none">
+    <h1 id="welcomeMsg"></h1>
+    <p>Account: <span id="accountName"></span></p>
+    <button id="logoutBtn">Log out</button>
+  </div>
+  <script>
+    document.getElementById('signInBtn').addEventListener('click', async () => {
+      const u = document.getElementById('username').value;
+      const p = document.getElementById('password').value;
+      if (u === 'demo' && p === 'demo123') {
+        const user = await fetch('/users/1').then(r => r.json());
+        document.getElementById('welcomeMsg').textContent = 'Welcome back, ' + u + '!';
+        document.getElementById('accountName').textContent = user.name;
+        document.getElementById('loginView').style.display = 'none';
+        document.getElementById('homeView').style.display = 'block';
+      } else {
+        document.getElementById('errorMsg').style.display = 'block';
+      }
+    });
+    document.getElementById('logoutBtn').addEventListener('click', () => location.reload());
+  </script>
+</body>
+</html>`;
+
 const server = http.createServer((req, res) => {
   let body = '';
   req.on('data', c => body += c);
@@ -8,6 +44,8 @@ const server = http.createServer((req, res) => {
       res.end(typeof obj === 'string' ? obj : JSON.stringify(obj));
     };
     const url = req.url.split('?')[0];
+    // Demo web application (UI automation target)
+    if (req.method === 'GET' && url === '/app') return send(200, APP_HTML, 'text/html; charset=utf-8');
     // DEMO REST
     if (req.method === 'GET' && url === '/posts/1') return send(200, { id: 1, title: 'demo title', userId: 1 });
     if (req.method === 'POST' && url === '/posts') return send(201, { id: 101, ...JSON.parse(body || '{}') });
@@ -41,4 +79,4 @@ const server = http.createServer((req, res) => {
     send(404, { error: 'not found: ' + req.method + ' ' + url });
   });
 });
-server.listen(4545, () => console.log('Demo mock API listening on http://localhost:4545 (REST + GraphQL + SOAP + EIP/DBAAS endpoints)'));
+server.listen(4545, () => console.log('Demo mock API + web app listening on http://localhost:4545 (REST + GraphQL + SOAP + /app UI)'));

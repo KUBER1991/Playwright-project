@@ -9,12 +9,19 @@ every earlier option fails.
 2. **Can an existing step express it with different data?**
    Prefer new data (table rows, doc strings, payload files) over new code.
 3. **Is it a new assertion?** Add ONE method to
-   `src/validation/ResponseValidator.ts` + ONE thin step in
-   `validation.steps.ts`. Never inline assertion logic in a step.
+   `src/validation/ResponseValidator.ts` (API) or
+   `src/validation/UIValidator.ts` (UI) + ONE thin step in
+   `validation.steps.ts` / `ui.validation.steps.ts`. Never inline
+   assertion logic in a step.
 4. **Is it a new HTTP pattern?** Extend `BaseApiClient` or the protocol
    client — never call fetch/axios directly from a step.
-5. **Is it a new system?** Add an entry to `test-data/systems.json` and
-   the env var to `.env.example` + the pipeline `env:` block. No code.
+   **New UI interaction?** ONE method in `src/ui/UIActions.ts` + ONE
+   thin step in `ui.steps.ts` — never touch the Page inside a step.
+5. **Is it a new system?** Add an entry to `test-data/systems.json`
+   (type rest|graphql|soap|web) and the env var to `.env.example` + the
+   pipeline `env:` block. No code.
+   **Is it a new web page/screen?** ONE page object in `src/pages/`
+   (name + path + elements map) registered in `registry.ts`. No steps.
 6. **Is it a reporting need?** Use the built-in HTML/JSON formatters and
    `scripts/report-summary.js`. Do not add a reporting library.
 
@@ -64,6 +71,33 @@ you created and why nothing existing could be reused.
 Anywhere a string appears (paths, headers, bodies, queries, envelopes,
 expected values) you can reference stored values as `{{key}}` and env
 vars as `${ENV_VAR}`.
+
+### Web UI actions (ui.steps.ts)
+- `Given I open the "<SYSTEM>" web application`
+- `When I navigate to the "<Page>" page` / `Given I am on the "<Page>" page`
+- `When I click the "<element>" element` / `I double-click ...`
+- `When I fill the "<element>" field with "<value>"`
+- `When I select the option "<value>" in the "<element>" dropdown`
+- `When I check the "<element>" checkbox` / `I uncheck ...`
+- `When I hover over the "<element>" element`
+- `When I press the "<Key>" key`
+- `When I wait for the "<element>" element to be visible` / `... to disappear`
+- `When I take a screenshot named "<name>"`
+- `Then I store the text of the "<element>" element as "<key>"`
+- `Then I store the value of the "<element>" field as "<key>"`
+
+### Web UI validation (ui.validation.steps.ts)
+- `Then the "<element>" element should be visible / should not be visible`
+- `Then the "<element>" element should be enabled / disabled`
+- `Then the "<element>" checkbox should be checked`
+- `Then the "<element>" element should have text "<text>"` / `should contain text "<text>"`
+- `Then the "<element>" field should have value "<value>"`
+- `Then there should be <n> "<element>" elements`
+- `Then the page title should contain "<text>"`
+- `Then the current URL should contain "<text>"`
+
+Element names resolve through the CURRENT page object (src/pages/) —
+set it with the navigate / "I am on" steps first.
 
 ### Test data parameterization (testdata.steps.ts)
 - `Given I load test data from JSON file "<file>"`

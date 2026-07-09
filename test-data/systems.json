@@ -27,5 +27,10 @@
     "baseUrlEnv": "DEMO_BASE_URL",
     "defaultHeaders": { "Accept": "application/json" },
     "auth": { "type": "none" }
+  },
+  "WEBAPP": {
+    "type": "web",
+    "baseUrlEnv": "WEBAPP_BASE_URL",
+    "auth": { "type": "none" }
   }
 }

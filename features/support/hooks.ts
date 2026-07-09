@@ -6,15 +6,25 @@ Before(async function (this: ApiWorld) {
 });
 
 After(async function (this: ApiWorld, { result, pickle }) {
-  // Attach the last response to the report on failure for easy debugging
-  if (result?.status === Status.FAILED && this.response) {
-    const summary = {
-      scenario: pickle.name,
-      status: this.response.status,
-      durationMs: this.response.durationMs,
-      body: this.response.raw?.slice(0, 4000)
-    };
-    await this.attach(JSON.stringify(summary, null, 2), 'application/json');
+  if (result?.status === Status.FAILED) {
+    // Attach the last API response to the report for easy debugging
+    if (this.response) {
+      const summary = {
+        scenario: pickle.name,
+        status: this.response.status,
+        durationMs: this.response.durationMs,
+        body: this.response.raw?.slice(0, 4000)
+      };
+      await this.attach(JSON.stringify(summary, null, 2), 'application/json');
+    }
+    // Attach a screenshot when a browser is open
+    if (this.currentBrowser) {
+      try {
+        const png = await this.page().screenshot({ fullPage: true });
+        await this.attach(png, 'image/png');
+      } catch { /* browser may already be unusable */ }
+    }
   }
   await this.disposeClients();
+  await this.disposeBrowsers();
 });

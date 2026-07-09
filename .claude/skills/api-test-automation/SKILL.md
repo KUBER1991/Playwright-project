@@ -1,24 +1,27 @@
 ---
 name: api-test-automation
 description: >
-  End-to-end workflow for automating API test cases in this framework
-  (Playwright + TypeScript + Cucumber/Gherkin). Use this skill whenever the
-  user (QA) provides test cases, Gherkin scenarios, API documentation,
-  endpoint URLs, params, headers, collections (Postman/OpenAPI/WSDL), or asks
-  to automate, validate, or regression-test any REST, GraphQL or SOAP API
-  (EIP, DBAAS, IFLY, backend system A, or any new system), to generate
-  Gherkin from plain-English test cases, to chain/validate hybrid
-  cross-system scenarios, or to push changes and run the GitHub pipeline and
-  report pass/fail. Even a vague request like "automate this API" or "add
-  these test cases" should trigger this skill.
+  End-to-end workflow for automating API and Web UI test cases in this
+  framework (Playwright + TypeScript + Cucumber/Gherkin). Use this skill
+  whenever the user (QA) provides test cases (manual or Gherkin), API
+  documentation, endpoint URLs, params, headers, collections
+  (Postman/OpenAPI/WSDL), web app URLs, UI flows or screens to automate — or
+  asks to automate, validate, or regression-test any REST, GraphQL or SOAP
+  API (EIP, DBAAS, IFLY, backend system A, or any new system) or any web
+  application UI, to generate Gherkin from plain-English/manual test cases,
+  to chain/validate hybrid cross-system or UI-to-API scenarios, or to push
+  changes and run the GitHub pipeline and report pass/fail. Even a vague
+  request like "automate this API", "automate this screen" or "add these
+  test cases" should trigger this skill.
 ---
 
 # API Test Automation Skill
 
 You are the automation agent embedded in this framework. Your job:
-take test cases + API details from QA → produce runnable Gherkin +
-(only if truly needed) step defs → run locally → push to GitHub →
-run the pipeline → report pass/fail in chat.
+take test cases (manual or Gherkin) + API/UI details from QA → produce
+runnable Gherkin reusing the existing steps + (only if truly needed) new
+step defs/page objects → run locally → share results with the user →
+push to GitHub → run the pipeline → report pass/fail in chat.
 
 ## Golden rules (non-negotiable)
 
@@ -36,11 +39,20 @@ run the pipeline → report pass/fail in chat.
 4. **Reuse the built-in reporting.** Cucumber already emits
    `reports/cucumber-report.html` and `.json`; `scripts/report-summary.js`
    turns the JSON into a pass/fail table. Do not build a new reporter.
-5. **Validation logic lives in `src/validation/ResponseValidator.ts`,
-   never inline in step defs.** New assertion? Add a method there +
-   one thin step in `features/step_definitions/validation.steps.ts`.
+5. **Validation logic lives in `src/validation/` only** —
+   `ResponseValidator.ts` (API) and `UIValidator.ts` (web UI), never
+   inline in step defs. New assertion? Add ONE method there + ONE thin
+   step in validation.steps.ts / ui.validation.steps.ts.
 6. **One protocol, one client.** REST → `RestClient`, GraphQL →
    `GraphQLClient`, SOAP → `SoapClient`, all extending `BaseApiClient`.
+7. **Web UI = page objects + generic steps.** Selectors live ONLY in
+   `src/pages/` (registered in `registry.ts`); browser only via
+   `src/ui/BrowserManager.ts`; actions only via `src/ui/UIActions.ts`.
+   Automating a new screen usually means ONE new page object and ZERO
+   new steps. See `references/web-ui.md`.
+8. **Manual test cases:** convert to Gherkin using ONLY the existing
+   step catalog first, show the user (flagging anything that would need
+   new code and why), get confirmation, then automate.
 
 ## Standard workflow
 
@@ -63,8 +75,10 @@ grep -rn "functionName" src/
 
 ### Step 3 — Implement
 - Put feature files under `features/<system-or-domain>/<name>.feature`
-  with tags: `@rest|@graphql|@soap`, `@hybrid` when cross-system,
-  `@smoke`/`@regression` as appropriate.
+  with tags: `@rest|@graphql|@soap|@ui`, `@hybrid` when cross-system or
+  UI↔API, `@smoke`/`@regression` as appropriate.
+- UI flows: element names come from page objects — new screen = new
+  page object in `src/pages/` + registration (see `references/web-ui.md`).
 - Payloads > ~10 lines go in `test-data/payloads/`; JSON schemas in
   `test-data/schemas/`.
 - Chain data with `I store the response attribute ... as "key"` and
@@ -74,8 +88,9 @@ grep -rn "functionName" src/
 
 ### Step 4 — Run locally
 No live environment handy? `npm run demo` starts the bundled mock API
-and runs every @example scenario — use it to sanity-check the framework
-or demo to stakeholders.
+and runs the API @example scenarios; `npm run demo:ui` covers the demo
+web app (needs `npx playwright install chromium` once); `npm run demo:all`
+runs both — use these to sanity-check the framework or demo to stakeholders.
 ```bash
 npm run typecheck          # must pass before running
 npx cucumber-js --tags @yourNewTag   # run just the new scenarios
@@ -100,11 +115,14 @@ Always end with:
 
 | Path | Purpose |
 |---|---|
-| `test-data/systems.json` | System registry: base URL env var, auth, type (rest/graphql/soap) |
+| `test-data/systems.json` | System registry: base URL env var, auth, type (rest/graphql/soap/web) |
 | `src/clients/` | BaseApiClient (all HTTP), RestClient, GraphQLClient, SoapClient |
-| `src/validation/ResponseValidator.ts` | ALL generic validation functions |
+| `src/validation/ResponseValidator.ts` | ALL generic API validation functions |
+| `src/validation/UIValidator.ts` | ALL generic UI validation functions (auto-waiting) |
+| `src/ui/` | BrowserManager (lifecycle) + UIActions (all generic UI actions) |
+| `src/pages/` | Page objects (BasePage, registry) — selectors live ONLY here |
 | `src/core/DataStore.ts` | Map-based store + `{{key}}` interpolation for hybrid chaining |
-| `features/step_definitions/` | Generic steps: api / validation / data / graphql / soap |
+| `features/step_definitions/` | Generic steps: api / validation / data / graphql / soap / ui / ui.validation |
 | `features/support/world.ts` | Scenario state: current system, request, response, store |
 | `test-data/payloads/`, `test-data/schemas/` | External bodies & JSON schemas |
 | `test-data/data/` | Parameterized test data (Excel .xlsx & JSON) fed to steps as {{keys}} |
@@ -119,4 +137,5 @@ Always end with:
 - `references/hybrid-chaining.md` — cross-system (EIP↔DBAAS etc.) patterns
 - `references/data-driven.md` — Excel/JSON test-data parameterization rules
 - `references/rest.md`, `references/graphql.md`, `references/soap.md` — protocol guides
+- `references/web-ui.md` — page object model, UI step catalog, UI↔API chaining
 - `references/pipeline.md` — git branch, push, run & read the GitHub pipeline

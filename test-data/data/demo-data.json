@@ -9,5 +9,10 @@
   "TC_JSON_002": {
     "postId": 2,
     "expectedUserId": 1
+  },
+  "webLogin": {
+    "webUsername": "demo",
+    "webPassword": "demo123",
+    "webInvalidPassword": "wrong-password"
   }
 }

@@ -4,7 +4,7 @@ import * as dotenv from 'dotenv';
 
 dotenv.config();
 
-export type ApiType = 'rest' | 'graphql' | 'soap';
+export type ApiType = 'rest' | 'graphql' | 'soap' | 'web';
 
 export interface AuthConfig {
   type: 'none' | 'bearer' | 'basic' | 'apiKey';

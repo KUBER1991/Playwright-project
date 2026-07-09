@@ -1,7 +1,7 @@
 {
   "name": "api-automation-framework",
   "version": "1.0.0",
-  "description": "Playwright + TypeScript + Cucumber (Gherkin) API automation framework with agent skills for REST, GraphQL and SOAP",
+  "description": "Playwright + TypeScript + Cucumber (Gherkin) automation framework for APIs (REST, GraphQL, SOAP) and Web UI, with agent skills",
   "scripts": {
     "test": "cucumber-js",
     "test:tag": "cucumber-js --tags",
@@ -10,10 +10,14 @@
     "test:graphql": "cucumber-js --tags @graphql",
     "test:soap": "cucumber-js --tags @soap",
     "test:hybrid": "cucumber-js --tags @hybrid",
+    "test:ui": "cucumber-js --tags @ui",
     "typecheck": "tsc --noEmit",
     "report:summary": "node scripts/report-summary.js",
     "demo": "node scripts/run-demo.js",
-    "demo:mock": "node scripts/demo-mock-server.js"
+    "demo:ui": "node scripts/run-demo.js \"@example and @ui\"",
+    "demo:all": "node scripts/run-demo.js @example",
+    "demo:mock": "node scripts/demo-mock-server.js",
+    "browsers:install": "playwright install chromium"
   },
   "dependencies": {
     "@cucumber/cucumber": "^10.9.0",
