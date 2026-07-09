@@ -1,26 +1,26 @@
 {
-  "EIP": {
+  "SYSTEM_A": {
     "type": "rest",
-    "baseUrlEnv": "EIP_BASE_URL",
+    "baseUrlEnv": "SYSTEM_A_BASE_URL",
     "defaultHeaders": { "Accept": "application/json" },
-    "auth": { "type": "bearer", "tokenEnv": "EIP_TOKEN" }
+    "auth": { "type": "bearer", "tokenEnv": "SYSTEM_A_TOKEN" }
   },
-  "DBAAS": {
+  "SYSTEM_B": {
     "type": "rest",
-    "baseUrlEnv": "DBAAS_BASE_URL",
+    "baseUrlEnv": "SYSTEM_B_BASE_URL",
     "defaultHeaders": { "Accept": "application/json" },
-    "auth": { "type": "bearer", "tokenEnv": "DBAAS_TOKEN" }
+    "auth": { "type": "bearer", "tokenEnv": "SYSTEM_B_TOKEN" }
   },
-  "IFLY": {
+  "SYSTEM_C": {
     "type": "soap",
-    "baseUrlEnv": "IFLY_BASE_URL",
-    "auth": { "type": "basic", "usernameEnv": "IFLY_USERNAME", "passwordEnv": "IFLY_PASSWORD" }
+    "baseUrlEnv": "SYSTEM_C_BASE_URL",
+    "auth": { "type": "basic", "usernameEnv": "SYSTEM_C_USERNAME", "passwordEnv": "SYSTEM_C_PASSWORD" }
   },
-  "BACKEND_A": {
+  "SYSTEM_D": {
     "type": "graphql",
-    "baseUrlEnv": "BACKEND_A_BASE_URL",
+    "baseUrlEnv": "SYSTEM_D_BASE_URL",
     "graphqlPath": "/graphql",
-    "auth": { "type": "bearer", "tokenEnv": "BACKEND_A_TOKEN" }
+    "auth": { "type": "bearer", "tokenEnv": "SYSTEM_D_TOKEN" }
   },
   "DEMO": {
     "type": "rest",

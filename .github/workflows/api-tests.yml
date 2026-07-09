@@ -19,15 +19,15 @@ jobs:
     env:
       # Map GitHub secrets to the env vars used in test-data/systems.json
       # Fall back to the public demo API so @smoke runs without secrets
-      EIP_BASE_URL: ${{ secrets.EIP_BASE_URL || 'https://jsonplaceholder.typicode.com' }}
-      EIP_TOKEN: ${{ secrets.EIP_TOKEN }}
-      DBAAS_BASE_URL: ${{ secrets.DBAAS_BASE_URL || 'https://jsonplaceholder.typicode.com' }}
-      DBAAS_TOKEN: ${{ secrets.DBAAS_TOKEN }}
-      IFLY_BASE_URL: ${{ secrets.IFLY_BASE_URL }}
-      IFLY_USERNAME: ${{ secrets.IFLY_USERNAME }}
-      IFLY_PASSWORD: ${{ secrets.IFLY_PASSWORD }}
-      BACKEND_A_BASE_URL: ${{ secrets.BACKEND_A_BASE_URL }}
-      BACKEND_A_TOKEN: ${{ secrets.BACKEND_A_TOKEN }}
+      SYSTEM_A_BASE_URL: ${{ secrets.SYSTEM_A_BASE_URL || 'https://jsonplaceholder.typicode.com' }}
+      SYSTEM_A_TOKEN: ${{ secrets.SYSTEM_A_TOKEN }}
+      SYSTEM_B_BASE_URL: ${{ secrets.SYSTEM_B_BASE_URL || 'https://jsonplaceholder.typicode.com' }}
+      SYSTEM_B_TOKEN: ${{ secrets.SYSTEM_B_TOKEN }}
+      SYSTEM_C_BASE_URL: ${{ secrets.SYSTEM_C_BASE_URL }}
+      SYSTEM_C_USERNAME: ${{ secrets.SYSTEM_C_USERNAME }}
+      SYSTEM_C_PASSWORD: ${{ secrets.SYSTEM_C_PASSWORD }}
+      SYSTEM_D_BASE_URL: ${{ secrets.SYSTEM_D_BASE_URL }}
+      SYSTEM_D_TOKEN: ${{ secrets.SYSTEM_D_TOKEN }}
       DEMO_BASE_URL: https://jsonplaceholder.typicode.com
       # Web UI settings (WEBAPP_BASE_URL secret points at the real app;
       # falls back to the bundled demo web app started below for @ui demos)

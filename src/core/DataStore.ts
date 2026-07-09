@@ -1,6 +1,6 @@
 /**
  * Generic key/value store used to chain data between API calls
- * (e.g. store an id from an EIP response and validate it against DBAAS).
+ * (e.g. store an id from an SYSTEM_A response and validate it against SYSTEM_B).
  * Backed by a Map; values can be primitives, objects, arrays or tables.
  */
 export class DataStore {

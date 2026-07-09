@@ -1,8 +1,8 @@
 @graphql @example
-Feature: GraphQL example (backend system A style)
+Feature: GraphQL example (system D style)
 
   Scenario: Query a user and validate attributes
-    Given I am working with the "BACKEND_A" system
+    Given I am working with the "SYSTEM_D" system
     And I store the value "42" as "userId"
     When I send a GraphQL query:
       """

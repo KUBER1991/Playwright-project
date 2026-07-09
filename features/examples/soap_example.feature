@@ -1,12 +1,12 @@
 @soap @example
-Feature: SOAP example (IFLY style)
+Feature: SOAP example (SYSTEM_C style)
 
   Scenario: Get flight details via SOAP and validate the parsed envelope
-    Given I am working with the "IFLY" system
+    Given I am working with the "SYSTEM_C" system
     When I send a SOAP request to "/ws/flights" with action "GetFlight" and envelope:
       """
       <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
-                        xmlns:fl="http://ifly.example.com/flights">
+                        xmlns:fl="http://system-c.example.com/flights">
         <soapenv:Header/>
         <soapenv:Body>
           <fl:GetFlightRequest>

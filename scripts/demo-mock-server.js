@@ -54,12 +54,12 @@ const server = http.createServer((req, res) => {
       const id = Number(url.split('/')[2]);
       return send(200, { id, name: 'Leanne Graham', username: 'Bret', email: 'Sincere@april.biz' });
     }
-    // EIP
+    // SYSTEM_A
     if (req.method === 'POST' && url === '/api/v1/customers') {
       const b = JSON.parse(body || '{}');
       return send(201, { data: { customerId: 'C-123', type: b.type, name: b.name } });
     }
-    // DBAAS
+    // SYSTEM_B
     if (req.method === 'GET' && url === '/db/customers/C-123')
       return send(200, { record: { customerId: 'C-123', type: 'PREMIUM' } });
     // GraphQL
@@ -69,7 +69,7 @@ const server = http.createServer((req, res) => {
     // SOAP
     if (req.method === 'POST' && url === '/ws/flights') {
       const xml = `<?xml version="1.0"?>
-<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:fl="http://ifly.example.com/flights">
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:fl="http://system-c.example.com/flights">
   <soapenv:Body>
     <fl:GetFlightResponse><fl:FlightNumber>AC101</fl:FlightNumber><fl:Status>CONFIRMED</fl:Status></fl:GetFlightResponse>
   </soapenv:Body>

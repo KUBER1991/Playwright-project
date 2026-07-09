@@ -1,7 +1,7 @@
 # Hybrid / Cross-System Test Cases
 
-Hybrid = one scenario touching multiple systems (e.g. create via EIP
-REST, validate via DBAAS REST; or SOAP IFLY booking checked in a
+Hybrid = one scenario touching multiple systems (e.g. create via SYSTEM_A
+REST, validate via SYSTEM_B REST; or SOAP SYSTEM_C booking checked in a
 GraphQL backend). The framework supports this natively:
 
 - `Given I am working with the "<SYSTEM>" system` switches the active
@@ -37,9 +37,9 @@ Cross-system value comparison:
 Then the response attribute "record.type" should equal the stored value "customerType"
 ```
 
-Compare two stored values (e.g. EIP value vs DBAAS value both stored):
+Compare two stored values (e.g. SYSTEM_A value vs SYSTEM_B value both stored):
 ```gherkin
-Then the stored value "eipStatus" should equal the stored value "dbaasStatus"
+Then the stored value "system_aStatus" should equal the stored value "system_bStatus"
 ```
 
 ## Storing objects

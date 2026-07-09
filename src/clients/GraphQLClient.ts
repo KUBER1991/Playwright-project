@@ -1,7 +1,7 @@
 import { BaseApiClient, ApiResponse } from './BaseApiClient';
 
 /**
- * GraphQL client (e.g. backend system A).
+ * GraphQL client (e.g. system D).
  * Sends POST {query, variables} to the system's graphqlPath (default /graphql).
  */
 export class GraphQLClient extends BaseApiClient {

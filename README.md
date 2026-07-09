@@ -1,7 +1,7 @@
 # API + Web UI Automation Framework (Playwright + TypeScript + Gherkin + Agent)
 
-Agent-driven test automation for REST (EIP, DBAAS), GraphQL (backend
-system A), SOAP (IFLY) **and Web UI** (page object model) with
+Agent-driven test automation for REST (SYSTEM_A, SYSTEM_B), GraphQL (backend
+system A), SOAP (SYSTEM_C) **and Web UI** (page object model) with
 cross-system (hybrid) chaining — including UI↔API validation — generic
 reusable steps, and a GitHub Actions pipeline.
 

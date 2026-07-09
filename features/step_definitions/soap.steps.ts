@@ -1,4 +1,4 @@
-/** GENERIC SOAP STEPS (IFLY and any future SOAP system). */
+/** GENERIC SOAP STEPS (SYSTEM_C and any future SOAP system). */
 import { When, Then } from '@cucumber/cucumber';
 import * as fs from 'fs';
 import * as path from 'path';

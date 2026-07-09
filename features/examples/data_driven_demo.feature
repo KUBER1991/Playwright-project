@@ -24,8 +24,8 @@ Feature: Data-driven demo (Excel + JSON parameterization)
     And the response attribute "title" should equal the stored value "newTitle"
     And the response attribute "userId" should equal the stored value "authorId"
 
-  Scenario Outline: Excel-parameterized hybrid customer creation (EIP -> DBAAS)
-    Given I am working with the "EIP" system
+  Scenario Outline: Excel-parameterized hybrid customer creation (SYSTEM_A -> SYSTEM_B)
+    Given I am working with the "SYSTEM_A" system
     And I load test data row "<testCaseId>" from Excel file "demo-data.xlsx" sheet "Customers"
     And I set request headers:
       | Content-Type | application/json |
@@ -37,7 +37,7 @@ Feature: Data-driven demo (Excel + JSON parameterization)
     Then the response status code should be "{{expectedStatus}}"
     And the response attribute "data.type" should equal the stored value "customerType"
     And I store the response attribute "data.customerId" as "customerId"
-    Given I am working with the "DBAAS" system
+    Given I am working with the "SYSTEM_B" system
     When I send a "GET" request to "/db/customers/{{customerId}}"
     Then the response status code should be 200
     And the response attribute "record.customerId" should equal the stored value "customerId"

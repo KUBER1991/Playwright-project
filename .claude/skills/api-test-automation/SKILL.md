@@ -7,7 +7,7 @@ description: >
   documentation, endpoint URLs, params, headers, collections
   (Postman/OpenAPI/WSDL), web app URLs, UI flows or screens to automate — or
   asks to automate, validate, or regression-test any REST, GraphQL or SOAP
-  API (EIP, DBAAS, IFLY, backend system A, or any new system) or any web
+  API (SYSTEM_A, SYSTEM_B, SYSTEM_C, system D, or any new system) or any web
   application UI, to generate Gherkin from plain-English/manual test cases,
   to chain/validate hybrid cross-system or UI-to-API scenarios, or to push
   changes and run the GitHub pipeline and report pass/fail. Even a vague
@@ -134,7 +134,7 @@ Always end with:
 ## Reference files (read on demand)
 - `references/reuse-checklist.md` — mandatory pre-creation checklist + full step catalog
 - `references/gherkin-style.md` — how to write/generate Gherkin here
-- `references/hybrid-chaining.md` — cross-system (EIP↔DBAAS etc.) patterns
+- `references/hybrid-chaining.md` — cross-system (SYSTEM_A↔SYSTEM_B etc.) patterns
 - `references/data-driven.md` — Excel/JSON test-data parameterization rules
 - `references/rest.md`, `references/graphql.md`, `references/soap.md` — protocol guides
 - `references/web-ui.md` — page object model, UI step catalog, UI↔API chaining

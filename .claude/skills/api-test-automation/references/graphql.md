@@ -1,11 +1,11 @@
-# GraphQL APIs (backend system A, and any GraphQL system)
+# GraphQL APIs (system D, and any GraphQL system)
 
 Client: `GraphQLClient`. Selected when the system's `type` is `graphql`.
 It POSTs `{query, variables}` to the system's `graphqlPath` (default `/graphql`).
 
 ## Inline query
 ```gherkin
-Given I am working with the "BACKEND_A" system
+Given I am working with the "SYSTEM_D" system
 When I send a GraphQL query:
   """
   query { user(id: "{{userId}}") { id name email } }

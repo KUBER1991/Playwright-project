@@ -1,11 +1,11 @@
-# REST APIs (EIP, DBAAS, and any REST system)
+# REST APIs (SYSTEM_A, SYSTEM_B, and any REST system)
 
 Client: `RestClient` (extends `BaseApiClient`). Selected automatically
 when the system's `type` is `rest` in `test-data/systems.json`.
 
 ## Typical scenario shape
 ```gherkin
-Given I am working with the "EIP" system
+Given I am working with the "SYSTEM_A" system
 And I set request headers:
   | Content-Type | application/json |
 And I set query parameters:

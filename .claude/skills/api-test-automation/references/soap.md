@@ -1,4 +1,4 @@
-# SOAP APIs (IFLY, and any SOAP system)
+# SOAP APIs (SYSTEM_C, and any SOAP system)
 
 Client: `SoapClient`. Selected when the system's `type` is `soap`.
 It POSTs the envelope as `text/xml` with a `SOAPAction` header.
@@ -9,11 +9,11 @@ STRIPPED (`soapenv:Envelope` → `Envelope`). That means all the generic
 JSON-path validation and store steps work on SOAP responses too:
 
 ```gherkin
-Given I am working with the "IFLY" system
+Given I am working with the "SYSTEM_C" system
 When I send a SOAP request to "/ws/flights" with action "GetFlight" and envelope:
   """
   <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
-                    xmlns:fl="http://ifly.example.com/flights">
+                    xmlns:fl="http://system-c.example.com/flights">
     <soapenv:Body>
       <fl:GetFlightRequest>
         <fl:FlightNumber>{{flightNumber}}</fl:FlightNumber>

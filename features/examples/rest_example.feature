@@ -1,5 +1,5 @@
 @rest @example
-Feature: REST example (EIP / DBAAS style)
+Feature: REST example (SYSTEM_A / SYSTEM_B style)
   Demonstrates the generic steps against a public demo API.
   Set DEMO_BASE_URL=https://jsonplaceholder.typicode.com to run.
 

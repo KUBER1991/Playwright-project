@@ -1,4 +1,4 @@
-/** GENERIC GraphQL STEPS (backend system A and any future GraphQL system). */
+/** GENERIC GraphQL STEPS (system D and any future GraphQL system). */
 import { When, Then } from '@cucumber/cucumber';
 import { ApiWorld } from '../support/world';
 import { ResponseValidator } from '../../src/validation/ResponseValidator';

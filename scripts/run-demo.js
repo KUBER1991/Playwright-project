@@ -18,10 +18,10 @@ setTimeout(() => {
   const env = {
     ...process.env,
     DEMO_BASE_URL: 'http://localhost:4545',
-    EIP_BASE_URL: 'http://localhost:4545',
-    DBAAS_BASE_URL: 'http://localhost:4545',
-    IFLY_BASE_URL: 'http://localhost:4545',
-    BACKEND_A_BASE_URL: 'http://localhost:4545',
+    SYSTEM_A_BASE_URL: 'http://localhost:4545',
+    SYSTEM_B_BASE_URL: 'http://localhost:4545',
+    SYSTEM_C_BASE_URL: 'http://localhost:4545',
+    SYSTEM_D_BASE_URL: 'http://localhost:4545',
     WEBAPP_BASE_URL: 'http://localhost:4545'
   };
   // shell: true is required on Windows, where "npx" is npx.cmd and

@@ -23,7 +23,7 @@ every sheet has a `testCaseId` column identifying the row.
 ## Example
 ```gherkin
 Scenario Outline: Excel-driven customer creation
-  Given I am working with the "EIP" system
+  Given I am working with the "SYSTEM_A" system
   And I load test data row "<testCaseId>" from Excel file "customers.xlsx" sheet "Customers"
   And I set the request body:
     """

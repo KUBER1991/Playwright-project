@@ -1,6 +1,6 @@
 /**
  * GENERIC DATA-CHAINING STEPS — power hybrid test cases such as
- * "create in EIP, then validate the same attributes in DBAAS".
+ * "create in SYSTEM_A, then validate the same attributes in SYSTEM_B".
  * Values live in the scenario's DataStore (a Map) and can be referenced
  * anywhere as {{key}} (paths, headers, bodies, queries, envelopes).
  */
